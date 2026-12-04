@@ -4,78 +4,78 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * ×Ô¶¯Ñ°Â·
+ * è‡ªåŠ¨å¯»è·¯
  */
 public class AutoFindWay {
 	/*
-	 * µÃµ½×î½üµÄÂ·Ïß
-	 * Ô­Àí£¬ÒÔÆôµã¿ªÊ¼À©É¢¼¤»îËÄÖÜ¡£Í¬Ê±ÉèÖÃÖĞĞÄµãÎª¸¸¶ÔÏó
-	 * ÅĞ¶ÏËÄÖÜÊÇ·ñ¿ÉÒÔÀ©É¢£¬Èô°üÀ¨ÁËÖØµãÔòÖÕÖ¹À©É¢£¬»ØËİÑ°ÕÒ¸¸¶ÔÏóÖÁÆğÊ¼µã
-	 * 1¡¢À©É¢¹¦ÄÜÒÔÆğÊ¼µãÎªµ¥Î»£»ËÄÖÜµã¼ÓÈëopenList,²¢½«ËûÃÇµÄ¸¸½ÚµãÉèÖÃÎªÖĞĞÄ¼ÓÈëcloseList
-	 * 2¡¢±éÀúopenList¼ÌĞøÀ©É¢£¬ÉèÖÃÖĞĞÄµãµÈ
-	 * 3¡¢ÅĞ¶ÏopenListÊÇ·ñ°üº¬ÁË½áÎ²
-	 * 4¡¢»ØËİÑ°ÕÒÂ·ÏßwayList
+	 * å¾—åˆ°æœ€è¿‘çš„è·¯çº¿
+	 * åŸç†ï¼Œä»¥å¯ç‚¹å¼€å§‹æ‰©æ•£æ¿€æ´»å››å‘¨ã€‚åŒæ—¶è®¾ç½®ä¸­å¿ƒç‚¹ä¸ºçˆ¶å¯¹è±¡
+	 * åˆ¤æ–­å››å‘¨æ˜¯å¦å¯ä»¥æ‰©æ•£ï¼Œè‹¥åŒ…æ‹¬äº†é‡ç‚¹åˆ™ç»ˆæ­¢æ‰©æ•£ï¼Œå›æº¯å¯»æ‰¾çˆ¶å¯¹è±¡è‡³èµ·å§‹ç‚¹
+	 * 1ã€æ‰©æ•£åŠŸèƒ½ä»¥èµ·å§‹ç‚¹ä¸ºå•ä½ï¼›å››å‘¨ç‚¹åŠ å…¥openList,å¹¶å°†ä»–ä»¬çš„çˆ¶èŠ‚ç‚¹è®¾ç½®ä¸ºä¸­å¿ƒåŠ å…¥closeList
+	 * 2ã€éå†openListç»§ç»­æ‰©æ•£ï¼Œè®¾ç½®ä¸­å¿ƒç‚¹ç­‰
+	 * 3ã€åˆ¤æ–­openListæ˜¯å¦åŒ…å«äº†ç»“å°¾
+	 * 4ã€å›æº¯å¯»æ‰¾è·¯çº¿wayList
 	 */
 	public static GirdPosition begin = null;
 	public static GirdPosition end= null;
 	List<GirdPosition> openList = new ArrayList<>();
 	List<GirdPosition> closeList = new ArrayList<>();
-	public static final int size=Gird.girdDistance;//µ¥Î»
+	public static final int size=Gird.girdDistance;//å•ä½
 	/*
-	 * BUGbackMoveÊ¹±³¾°ÒÆ¶¯ºó£¬afwÊ§Ğ§£¬µ«ÊÇÒÀ¾É¿ÉÒÔ»ñÈ¡ÆğÊ¼×ø±ê
+	 * BUGbackMoveä½¿èƒŒæ™¯ç§»åŠ¨åï¼Œafwå¤±æ•ˆï¼Œä½†æ˜¯ä¾æ—§å¯ä»¥è·å–èµ·å§‹åæ ‡
 	 */
 	public List<GirdPosition> getWay(Player player,Empty empty) {
 		openList.clear();
 		closeList.clear();
 		/*
-		 * 1¡¢½«building×ª»»ÎªGirdpµã
-		 * 2¡¢´ÓÆğµã¿ªÊ¼À©É¢
+		 * 1ã€å°†buildingè½¬æ¢ä¸ºGirdpç‚¹
+		 * 2ã€ä»èµ·ç‚¹å¼€å§‹æ‰©æ•£
 		 */
 		List<GirdPosition> wayList = new ArrayList<>();
 		List<GirdPosition> tmpList = null;
-		//»ñµÃGirdPÀàĞÍµÄÆğÊ¼µã£¨ÆğµãÊÇµĞÈË£©
+		//è·å¾—GirdPç±»å‹çš„èµ·å§‹ç‚¹ï¼ˆèµ·ç‚¹æ˜¯æ•Œäººï¼‰
 		for(GirdPosition p:Gird.allP) {
 			if(p.getX()>=player.X&&p.getX()<player.X+player.W&&Math.abs(p.getY()-(player.Y+player.H))<=0) {
 				end=p;
-//				System.out.println("»ñµÃÍæ¼Ò×ø±ê");
+//				System.out.println("è·å¾—ç©å®¶åæ ‡");
 				break;
 			}
 		}
 		for(GirdPosition p:Gird.allP) {
 			if(p.getX()>=empty.X&&p.getX()<empty.X+empty.W&&Math.abs(p.getY()-(empty.Y+empty.H))<=size-1) {
 				begin=p;
-//				System.out.println("»ñµÃ¾¯²ì×ø±ê");
+//				System.out.println("è·å¾—è­¦å¯Ÿåæ ‡");
 				break;
 			}
 		}
-		//³õÊ¼
+		//åˆå§‹
 		openList.add(begin);
 		for(int i=0;i<openList.size();i++) {
 			GirdPosition cp=openList.get(i);
 			tmpList=aroundP(cp);
 //			wayList.addAll(tmpList);
-			//Ìí¼ÓopenList
+			//æ·»åŠ openList
 			for(GirdPosition p:tmpList){
 				if(!openList.contains(p)) {
 					openList.add(p);
 				}
 			}
-			//ÅĞ¶ÏÊÇ·ñ½Ó´¥µ½end
+			//åˆ¤æ–­æ˜¯å¦æ¥è§¦åˆ°end
 			if(tmpList.contains(end)) {
 				for(GirdPosition gp:tmpList) {
 					if(gp.equals(end)) {
-						closeList.add(gp);//×îºóÒ»¸öÊÇÖÕµã
-//						System.out.println("½Ó´¥µ½ÖÕµã");
+						closeList.add(gp);//æœ€åä¸€ä¸ªæ˜¯ç»ˆç‚¹
+//						System.out.println("æ¥è§¦åˆ°ç»ˆç‚¹");
 						break;
 					}
 				}
 				break;
 			}
-			//É¾³ıÀ©É¢ºóµÄÖĞĞÄ¿é
+			//åˆ é™¤æ‰©æ•£åçš„ä¸­å¿ƒå—
 			openList.remove(i);
 			i--;
 		}
-		//»ØËİ²éÕÒ
+		//å›æº¯æŸ¥æ‰¾
 		for(int i=0;i<closeList.size();i++) {
 			if(wayList.size()>0) {
 				if(wayList.get(wayList.size()-1).getParent().equals(closeList.get(i))) {
@@ -88,7 +88,7 @@ public class AutoFindWay {
 					continue;
 				}
 			}
-			//Ã»ÕÒµ½ÖÕµãÊ±
+			//æ²¡æ‰¾åˆ°ç»ˆç‚¹æ—¶
 			if(closeList.get(i).equals(end)) {
 				wayList.add(closeList.get(i)); 
 				closeList.remove(i);
@@ -97,43 +97,43 @@ public class AutoFindWay {
 			}
 		}
 		if(wayList.size()==0||wayList==null) {
-			System.out.println("Î´ÕÒµ½Â·");
+			System.out.println("æœªæ‰¾åˆ°è·¯");
 		}
 		return wayList;
 	}
 	private List<GirdPosition> aroundP(GirdPosition cp) {
 		List<GirdPosition> list = new ArrayList<>();
 		GirdPosition p;
-		//²éÉÏ
+		//æŸ¥ä¸Š
 		p=new GirdPosition(cp.getX(),cp.getY()-size,cp);
 		if(Gird.allP.contains(p)) {
 			if(!openList.contains(p)&&!closeList.contains(p)) {
 				list.add(p);
-//				System.out.println("ÉÏ");
+//				System.out.println("ä¸Š");
 			}
 		}
-		//²éÏÂ
+		//æŸ¥ä¸‹
 		p=new GirdPosition(cp.getX(),cp.getY()+size,cp);
 		if(Gird.allP.contains(p)) {
 			if(!openList.contains(p)&&!closeList.contains(p)) {
 				list.add(p);
-//				System.out.println("ÏÂ");
+//				System.out.println("ä¸‹");
 			}
 		}
-		//²é×ó
+		//æŸ¥å·¦
 		p=new GirdPosition(cp.getX()-size,cp.getY(),cp);
 		if(Gird.allP.contains(p)) {
 			if(!openList.contains(p)&&!closeList.contains(p)) {
 				list.add(p);
-//				System.out.println("×ó");
+//				System.out.println("å·¦");
 			}
 		}
-		//ÓÒ±ß
+		//å³è¾¹
 		p=new GirdPosition(cp.getX()+size,cp.getY(),cp);
 		if(Gird.allP.contains(p)) {
 			if(!openList.contains(p)&&!closeList.contains(p)) {
 				list.add(p);
-//				System.out.println("ÓÒ");
+//				System.out.println("å³");
 			}
 		}
 		closeList.add(cp);

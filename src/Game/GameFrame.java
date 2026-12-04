@@ -1,30 +1,33 @@
 package Game;
 
+import java.awt.Dimension;
+
 import javax.swing.*;
 
 /*
- * ����
+ * 窗体
  */
 public class GameFrame extends JFrame {
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	public final static int 	fw=300,fh=340;
+	public final static int fw=300,fh=340;
+
 	public GameFrame() {
-		setSize(fw+11,fh);
-		setLocationRelativeTo(null);
+		setTitle("Run! 涂鸦快跑");
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		setTitle("Run!");
-//		setLayout(null);
+		GamePanel p = new GamePanel(this);
+		setContentPane(p);
+		//用 pack() 让客户区正好是 300 × 340，否则默认标题栏会吃掉底部画面
+		pack();
+		setResizable(false);
+		setLocationRelativeTo(null);
 	}
+
 	public static void main(String[] args) {
-		GameFrame f=new GameFrame();
-		GamePanel p=new GamePanel(f);
-//		p.setBounds(0, 0, fw, 800);
-		p.startGame();
-		p.startEmptyMove();
-		f.add(p);
+		GameFrame f = new GameFrame();
 		f.setVisible(true);
+		((GamePanel) f.getContentPane()).startGame();
 	}
 }

@@ -20,10 +20,10 @@ public class CollisionBox {
 		x+=GamePanel.direSpeed;
 	}
 	public static boolean collisionHandling(Player player) {
-		if(player.X>GameFrame.fw-player.W) {//右边界：人物移动限制范围
+		if(player.X>GameFrame.fw-player.W) {//鍙宠竟鐣岋細浜虹墿绉诲姩闄愬埗鑼冨洿
 			 return true;
 		 }
-		 if(player.X<0) {//左边界：人物移动限制范围
+		 if(player.X<0) {//宸﹁竟鐣岋細浜虹墿绉诲姩闄愬埗鑼冨洿
 			 return true;
 		 }
 		 return false;

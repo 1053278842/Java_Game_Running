@@ -3,26 +3,26 @@ package Game;
 
 
 /*
- * °üº¬x,y×ø±êÒÔ¼°¸¸¶ÔÏó
- * °üº¬¼¸¸ö×ª»»µÄ¹¹Ôìº¯Êı
+ * åŒ…å«x,yåæ ‡ä»¥åŠçˆ¶å¯¹è±¡
+ * åŒ…å«å‡ ä¸ªè½¬æ¢çš„æ„é€ å‡½æ•°
  */
 public class GirdPosition {
 	private int x;
 	private int y;
 	private GirdPosition parent;
 	public GirdPosition() {}
-	//Ë«µã»ù´¡¹¹Ôìº¯Êı
+	//åŒç‚¹åŸºç¡€æ„é€ å‡½æ•°
 	public GirdPosition(int x,int y) {
 		this.x=x;
 		this.y=y;
 	}
-	//Èıµã»ù´¡¹¹Ôìº¯Êı
+	//ä¸‰ç‚¹åŸºç¡€æ„é€ å‡½æ•°
 	public GirdPosition(int x,int y,GirdPosition fp) {
 		this.x=x;
 		this.y=y;
 		parent=fp;
 	}
-	//·½·¨
+	//æ–¹æ³•
 	public void setX(int x) {
 		this.x=x;
 	}
@@ -41,7 +41,7 @@ public class GirdPosition {
 	public void move() {
 		x+=GamePanel.direSpeed;
 	}
-	//ÖØĞ´equals
+	//é‡å†™equals
 	@Override
 	public boolean equals(Object obj) {
 		if(((GirdPosition)obj).getX() == this.x && ((GirdPosition)obj).getY() == this.y){

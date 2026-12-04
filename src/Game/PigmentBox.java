@@ -4,8 +4,8 @@ package Game;
  */
 public class PigmentBox {
 	int w,h,x,y;
-	int index;//´ú±í×ÔÉíµÄÑÕÉ«
-	boolean isSearched=false;//½â¾ö´Ó½»»¥¶ÔÏó×ª±äÎªUI¶ÔÏóºóx×ø±êµÄÎÊÌâ
+	int index;//ä»£è¡¨è‡ªèº«çš„é¢œè‰²
+	boolean isSearched=false;//è§£å†³ä»äº¤äº’å¯¹è±¡è½¬å˜ä¸ºUIå¯¹è±¡åxåæ ‡çš„é—®é¢˜
 	PigmentBox(int i){
 		w=15;
 		h=20;

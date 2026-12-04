@@ -3,10 +3,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * A*Ëã·¨µÄÍø¸ñ
- * ¸²¸ÇÕû¸öµØÍ¼
- * ÊÇÆäËû¶ÔÏóµÄ×Ó¶ÔÏó£¨ËæÖ®ÒÆ¶¯£©
- * ÄÜ¹»»­³ö¾²Ì¬µØÍ¼ÖĞµÄ¿ÉÒÆ¶¯ÇøÓò
+ * A*ç®—æ³•çš„ç½‘æ ¼
+ * è¦†ç›–æ•´ä¸ªåœ°å›¾
+ * æ˜¯å…¶ä»–å¯¹è±¡çš„å­å¯¹è±¡ï¼ˆéšä¹‹ç§»åŠ¨ï¼‰
+ * èƒ½å¤Ÿç”»å‡ºé™æ€åœ°å›¾ä¸­çš„å¯ç§»åŠ¨åŒºåŸŸ
  */
 import javax.swing.JPanel;
 
@@ -17,30 +17,30 @@ public class Gird extends JPanel{
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	public static final int girdDistance=1;//µãºÍµãÖ®¼äµÄ¼ä¸ô¼æpanel»¯ºóµÄsize
+	public static final int girdDistance=1;//ç‚¹å’Œç‚¹ä¹‹é—´çš„é—´éš”å…¼panelåŒ–åçš„size
 	public static List<GirdPosition> allP=new ArrayList<GirdPosition>();
 	public Gird() {
 	}
 	public void drawP(int s,int e) {
 		allP.clear();
-		//Ò»Â¥
+		//ä¸€æ¥¼
 		for(int x=s;x<e-girdDistance;x+=girdDistance) {
 			GirdPosition p=new GirdPosition(x,Player.oneFloorGame);
 			allP.add(p);
 		}
-		//¶şÂ¥
+		//äºŒæ¥¼
 		for(int x=s;x<e-girdDistance;x+=girdDistance) {
 			GirdPosition p=new GirdPosition(x,Player.twoFloorGame);
 			allP.add(p);
 		}
-		//½«Â¥ÌİÂ·Ïß¼ÓÈë
+		//å°†æ¥¼æ¢¯è·¯çº¿åŠ å…¥
 		/*
-		 * ÕÒµ½½Ó´¥Ìİ×ÓµÄP×ø±êx
-		 * @ Hid halfInteractivebox °ë½»»¥¶ÔÏó
+		 * æ‰¾åˆ°æ¥è§¦æ¢¯å­çš„Påæ ‡x
+		 * @ Hid halfInteractivebox åŠäº¤äº’å¯¹è±¡
 		 */
 		for(Building hib:GamePanel.lds) {
 			if(hib.name=="ladder") {
-				//ÕÒµ½·ûºÏµ¥Î»µÄµã£¨½Ó´¥µ½Ìİ×ÓµÄ)
+				//æ‰¾åˆ°ç¬¦åˆå•ä½çš„ç‚¹ï¼ˆæ¥è§¦åˆ°æ¢¯å­çš„)
 				int x = 0;
 				for(GirdPosition p:allP) {
 					if(p.getX()>hib.X+hib.W/3&&p.getX()<hib.X+hib.W) {
@@ -50,12 +50,12 @@ public class Gird extends JPanel{
 				}
 				for(int i=Player.twoFloorGame;i<Player.oneFloorGame;i+=girdDistance) {
 					GirdPosition p=new GirdPosition(x,i);
-//					System.out.println("ÆÌÉèµÄ×îÏÂÃæÒ»¸ö·½¿éy×ø±êÎª"+i+"Ò»Â¥×ø±êÎª£º"+Player.oneFloorGame);
+//					System.out.println("é“ºè®¾çš„æœ€ä¸‹é¢ä¸€ä¸ªæ–¹å—yåæ ‡ä¸º"+i+"ä¸€æ¥¼åæ ‡ä¸ºï¼š"+Player.oneFloorGame);
 					allP.add(p);
 				}
 			}
 		}
-		//ÅÅ³ıÅö×²Ïä·¶Î§ÄÚµÄ
+		//æ’é™¤ç¢°æ’ç®±èŒƒå›´å†…çš„
 		for(int i=0;i<allP.size();i++) {
 			GirdPosition p=allP.get(i);
 			for(CollisionBox cb:GamePanel.clsboxes) {

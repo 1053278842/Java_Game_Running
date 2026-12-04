@@ -1,6 +1,7 @@
 package Game;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.KeyAdapter;
@@ -26,10 +27,10 @@ public class GamePanel extends JPanel{
 	public Gird gird=new Gird();
 	public static AutoFindWay afw=new AutoFindWay();
 	//
-	static int Speed_player=2;//Õæ½ÇÉ«ËÙ¶È
-	static int Speed=0;//½ÇÉ«ËÙ¶È
-	static int direSpeed=2;//½¨ÖşÎïËÙ¶È
-	//×´Ì¬
+	static int Speed_player=2;//çœŸè§’è‰²é€Ÿåº¦
+	static int Speed=0;//è§’è‰²é€Ÿåº¦
+	static int direSpeed=2;//å»ºç­‘ç‰©é€Ÿåº¦
+	//çŠ¶æ€
 	public int emptyTimeNum=0;
 	boolean isCanUsingCollisionBox=true;
 	boolean isPlayerHide=false;
@@ -37,22 +38,23 @@ public class GamePanel extends JPanel{
 	static boolean isRight=true;
 	boolean isOnLadder=false;	
 	boolean isReadingBar=false;
-	int pigmentNum=3;//¿ÉÊÕ¼¯µ½µÄÑÕÁÏÊıÁ¿
-	int getPigmentNum=0;//ÒÑ¾­ÊÕµ½µÄÑÕÁÏÊı
+	int pigmentNum=3;//å¯æ”¶é›†åˆ°çš„é¢œæ–™æ•°é‡
+	int getPigmentNum=0;//å·²ç»æ”¶åˆ°çš„é¢œæ–™æ•°
 	boolean isPigmentMoveAnimation=false;
 	static InteractiveBox isUsingBox;
 	boolean isTime=false;
 	Building usingDoor;
-	boolean isBrushWin=false;//ÊÇ·ñÄÜÍ¿Ñ»ÁË´ËÊ±³öÏÖ¼ıÍ·
-	boolean isBrushedWin=false;//ÊÇ·ñÄÜÍ¿Ñ»ÁË´ËÊ±¼ıÍ·ÏûÊ§£¬Í¼Ïñ³öÏÖ£¬ÓÎÏ·½áÊø
-	//ÖúÅÜ¹¦ÄÜ
+	boolean isGameOver=false;//è¢«æŠ“ä½åç½®ä¸º trueï¼Œç”»é¢æ˜¾ç¤º GAME OVER
+	boolean isBrushWin=false;//æ˜¯å¦èƒ½æ¶‚é¸¦äº†æ­¤æ—¶å‡ºç°ç®­å¤´
+	boolean isBrushedWin=false;//æ˜¯å¦èƒ½æ¶‚é¸¦äº†æ­¤æ—¶ç®­å¤´æ¶ˆå¤±ï¼Œå›¾åƒå‡ºç°ï¼Œæ¸¸æˆç»“æŸ
+	//åŠ©è·‘åŠŸèƒ½
 	int keyTime=0;
-	//½ø¶ÈÌõ
+	//è¿›åº¦æ¡
 	Bar bar;
 	int barTime1=1500/intervalTime;
 	int barTime2=2500/intervalTime;
-	int barNum=0;//¼Æ´Î
-	boolean isCanSearch=true;//ÊµÏÖ²»¿ÉÒ»Ö±ËÑË÷Í¬Ò»¸ö¶ÔÏó
+	int barNum=0;//è®¡æ¬¡
+	boolean isCanSearch=true;//å®ç°ä¸å¯ä¸€ç›´æœç´¢åŒä¸€ä¸ªå¯¹è±¡
 	//Building
 	Building road=new Building("road");
 	Building bd=new Building("hourse");
@@ -62,7 +64,7 @@ public class GamePanel extends JPanel{
 	Building wl=new Building("weilan");
 	BufferedImage bg;
 	Building jt=new Building("jiantou");
-	//°ë½»»¥
+	//åŠäº¤äº’
 	Building ld=new Building("ladder");
 	Building ld2=new Building("ladder");
 	Building door1=new Building("door",1);
@@ -73,7 +75,7 @@ public class GamePanel extends JPanel{
 	CollisionBox cls1=new CollisionBox();
 	CollisionBox cls2=new CollisionBox();
 	CollisionBox cls3=new CollisionBox();
-	//½»»¥
+	//äº¤äº’
 	InteractiveBox st1=new InteractiveBox();;
 	InteractiveBox st2=new InteractiveBox();;
 	InteractiveBox st3=new InteractiveBox();;
@@ -82,31 +84,35 @@ public class GamePanel extends JPanel{
 	InteractiveBox wBarrel2=new InteractiveBox("WoodenBox");
 	InteractiveBox wood=new InteractiveBox("muban");
 	InteractiveBox winP=new InteractiveBox("winP");
-	//µĞÈË
+	//æ•Œäºº
 	Empty empty=new Empty();
-	//¼¯ºÏ
-	public static List<Building> lds=new ArrayList<Building>();	//»áÊÜ½ÇÉ«Ó°Ïì¶øÒÆ¶¯µÄ°ë½»»¥¼¯ºÏ
-	public static List<Building> bgs=new ArrayList<Building>();	//±»ÒÆ¶¯µÄ±³¾°¼¯ºÏ
-	public static List<CollisionBox> clsboxes=new ArrayList<CollisionBox>();	//Åö×²Ïä¼¯ºÏ
-	public static List<InteractiveBox> itabox=new ArrayList<InteractiveBox>();	//½»»¥¼¯ºÏ
-	public static List<PigmentBox> pigmentUI=new ArrayList<PigmentBox>();	//ÑÕÁÏUI¼¯ºÏ
-	public static  List<GirdPosition> nearestWay=new ArrayList<GirdPosition>();	//µĞÈË×Ô¶¯×î½üÂ·Ïß
-	//A*Â·¾¶
-	//----------------------------------------------³õÊ¼»¯----------------------------------
+	//é›†åˆ
+	public static List<Building> lds=new ArrayList<Building>();	//ä¼šå—è§’è‰²å½±å“è€Œç§»åŠ¨çš„åŠäº¤äº’é›†åˆ
+	public static List<Building> bgs=new ArrayList<Building>();	//è¢«ç§»åŠ¨çš„èƒŒæ™¯é›†åˆ
+	public static List<CollisionBox> clsboxes=new ArrayList<CollisionBox>();	//ç¢°æ’ç®±é›†åˆ
+	public static List<InteractiveBox> itabox=new ArrayList<InteractiveBox>();	//äº¤äº’é›†åˆ
+	public static List<PigmentBox> pigmentUI=new ArrayList<PigmentBox>();	//é¢œæ–™UIé›†åˆ
+	public static  List<GirdPosition> nearestWay=new ArrayList<GirdPosition>();	//æ•Œäººè‡ªåŠ¨æœ€è¿‘è·¯çº¿
+	//A*è·¯å¾„
+	@Override
+	public Dimension getPreferredSize() {
+		return new Dimension(GameFrame.fw, bg.getHeight());
+	}
+	//----------------------------------------------åˆå§‹åŒ–----------------------------------
 	 GamePanel(GameFrame f) {
 		 setLayout(null);
-		 //ÌáÊ¾Óï¾ä
-//		 System.out.println("µØÍ¼È«³¤"+(road.W-road.X));//640
+		 //æç¤ºè¯­å¥
+//		 System.out.println("åœ°å›¾å…¨é•¿"+(road.W-road.X));//640
 		 //
 
 		bg=ToolImg.getImg("/Img/GameBack.png");
 		bar=new Bar(player.W);
-		//½¨ÖşÎï³õÊ¼Î»ÖÃ
+		//å»ºç­‘ç‰©åˆå§‹ä½ç½®
 		bd2.X=bd.X+bd.W-20;
 		bd3.X=bd2.X+bd2.W+40;
 		wood.X=bd2.X+bd2.W-15;
 		wood.Y=Player.twoFloor_Y+player.H-wood.H+5;
-		//CollisonBoxÎ»ÖÃ
+		//CollisonBoxä½ç½®
 		cls1.w=10;
 		cls1.x=bd2.X+cls1.w/2;
 		cls1.y=Player.twoFloor_Y+player.H-cls1.h;
@@ -116,7 +122,7 @@ public class GamePanel extends JPanel{
 		cls3.x=bd.X-cls3.w;
 		cls3.w=40+10;
 		cls3.y=Player.twoFloor_Y+player.H-cls3.h;
-		//°ë½»»¥Î»ÖÃ
+		//åŠäº¤äº’ä½ç½®
 		ld.X=bd.X+bd.W-60;
 		ld.Y=player.H+player.Y-ld.H;
 		ld2.X=bd3.X+60;
@@ -129,7 +135,7 @@ public class GamePanel extends JPanel{
 		door3.Y=Player.twoFloor_Y+player.H-door3.H-8;
 		door4.X=bd3.X+bd3.W-20-door4.W;
 		door4.Y=Player.twoFloor_Y+player.H-door4.H-10;
-		//È«½»»¥Î»ÖÃ
+		//å…¨äº¤äº’ä½ç½®
 		st1.X=bd.X+20;
 		st1.Y=Player.twoFloor_Y+player.H-st1.H-6;
 		st2.X=bd.X+bd.W-20;
@@ -144,18 +150,18 @@ public class GamePanel extends JPanel{
 		wBarrel2.Y=Player.oneFloor_Y+player.H-wBarrel2.H-6;
 		winP.X=bd.X+bd.W/2-winP.W/2+20;
 		winP.Y=Player.twoFloor_Y+player.H-winP.H-6-winP.H/2;
-			//Ö¸Ê¾¼ıÍ·ÔÚÍ¿Ñ»ÉÏ·½
+			//æŒ‡ç¤ºç®­å¤´åœ¨æ¶‚é¸¦ä¸Šæ–¹
 		jt.X=winP.X+winP.W/2-jt.W/2;
 		jt.Y=winP.Y-jt.H*2;
 		//Empty
 		empty.X=road.X+road.W-empty.W;
-		//±³¾°¼¯ºÏbgs
+		//èƒŒæ™¯é›†åˆbgs
 		bgs.add(road);
 		bgs.add(wl);
 		bgs.add(bd);
 		bgs.add(bd2);
 		bgs.add(bd3);
-			//ÕâÀïµÄ°ë½»»¥¶ÔÏóÒ²¹éÊôÓÚ±³¾°¼¯ºÏ£¬ÓĞÏàÍ¬µÄĞÔÖÊ
+			//è¿™é‡Œçš„åŠäº¤äº’å¯¹è±¡ä¹Ÿå½’å±äºèƒŒæ™¯é›†åˆï¼Œæœ‰ç›¸åŒçš„æ€§è´¨
 		bgs.add(door1);
 		bgs.add(door2);
 		bgs.add(door3);
@@ -163,14 +169,14 @@ public class GamePanel extends JPanel{
 		bgs.add(ld);
 		bgs.add(ld2);
 		bgs.add(jt);
-		//½»»¥Ìİ×Ó(°ë½»»¥)¼¯ºÏ
+		//äº¤äº’æ¢¯å­(åŠäº¤äº’)é›†åˆ
 		lds.add(ld);
 		lds.add(ld2);
 		lds.add(door1);
 		lds.add(door2);
 		lds.add(door3);
 		lds.add(door4);
-		//È«½»»¥¼¯ºÏ
+		//å…¨äº¤äº’é›†åˆ
 		itabox.add(st1);
 		itabox.add(st2);
 		itabox.add(st3);
@@ -178,48 +184,48 @@ public class GamePanel extends JPanel{
 		itabox.add(wBarrel1);
 		itabox.add(wBarrel2);
 
-		//Åö×²Ìå¼¯ºÏ
+		//ç¢°æ’ä½“é›†åˆ
 		clsboxes.add(cls1);
 //		clsboxes.add(cls2);
 		clsboxes.add(cls3);
 		 //////////////////////
-		 gird.drawP(road.X,road.X+road.W);//ÖØ»æµØÍ¼
+		 gird.drawP(road.X,road.X+road.W);//é‡ç»˜åœ°å›¾
 		 nearestWay=afw.getWay(player, empty);
-		 //»­Ïß
+		 //ç”»çº¿
 //		 for(GirdPosition p:nearestWay) {
 //			 GirdRect gr=new GirdRect(p);
 //			 girdrect.add(gr);
 //		 }
-		 System.out.println("ÓÎÏ·¿ªÊ¼");
+		 System.out.println("æ¸¸æˆå¼€å§‹");
 		 //////////////////////
-		//Ëæ»ú·Ö²¼ÑÕÁÏµ½½»»¥¶ÔÏóÖĞ
+		//éšæœºåˆ†å¸ƒé¢œæ–™åˆ°äº¤äº’å¯¹è±¡ä¸­
 		int i=0;
 		while(i<pigmentNum) {
 			for(int n=0;n<itabox.size();n++) {
 //				System.out.println(i);
 				InteractiveBox itb=itabox.get(n);
-				if(!itb.isHasPigment) {//ÅĞ¶ÏÊÇ·ñÒÑ¾­ÑÕÁÏ
+				if(!itb.isHasPigment) {//åˆ¤æ–­æ˜¯å¦å·²ç»é¢œæ–™
 					double randomNum_Add=Math.random();
-					if(randomNum_Add>0.5) {//Ëæ»ú¸ÅÂÊ¼ÓÈëÑÕÁÏ
+					if(randomNum_Add>0.5) {//éšæœºæ¦‚ç‡åŠ å…¥é¢œæ–™
 						itb.isHasPigment=true;
 						i++;
-						//·ÖÅäÑÕÁÏµÄÑÕÉ«
+						//åˆ†é…é¢œæ–™çš„é¢œè‰²
 						double randomNum_Set=Math.random();
 
 						if(randomNum_Set>0&&randomNum_Set<(1.0/3)) {
-							itb.pigmentIIndex=1;//ºìÉ«
+							itb.pigmentIIndex=1;//çº¢è‰²
 							itb.addPigment(itb.pigmentIIndex,itb);
 							pigmentUI.add(itb.pb);
 						}else if(randomNum_Set<(2.0/3)){
-							itb.pigmentIIndex=2;//ÂÌÉ«
+							itb.pigmentIIndex=2;//ç»¿è‰²
 							itb.addPigment(itb.pigmentIIndex,itb);
 							pigmentUI.add(itb.pb);
 						}else {
-							itb.pigmentIIndex=3;//À¶É«
+							itb.pigmentIIndex=3;//è“è‰²
 							itb.addPigment(itb.pigmentIIndex,itb);
 							pigmentUI.add(itb.pb);
 						}
-						System.out.println(itb.toString()+"  "+itb.X+" "+itb.Y+"i="+i+"ÑÕÁÏÑÕÉ«Îª£º"+itb.pigmentIIndex);
+						System.out.println(itb.toString()+"  "+itb.X+" "+itb.Y+"i="+i+"é¢œæ–™é¢œè‰²ä¸ºï¼š"+itb.pigmentIIndex);
 						if(i==pigmentNum) {
 							break;
 						}
@@ -232,7 +238,7 @@ public class GamePanel extends JPanel{
 
 		//=======kEY======
 		KeyAdapter ka=new KeyAdapter() {
-			//-------------------------°´ÏÂÊó±êÊ±------------------
+			//-------------------------æŒ‰ä¸‹é¼ æ ‡æ—¶------------------
 			@Override
 			public void keyPressed(KeyEvent e) {
 				// TODO Auto-generated method stub
@@ -244,7 +250,7 @@ public class GamePanel extends JPanel{
 						if(player.v0==0) {
 							isRight=false;
 							Speed=Math.abs(Speed_player);
-							//ÖúÅÜ¼ÆÊ±
+							//åŠ©è·‘è®¡æ—¶
 							keyTime++;
 						}
 					}
@@ -252,7 +258,7 @@ public class GamePanel extends JPanel{
 						if(player.v0==0) {
 							isRight=true;
 							Speed=-Math.abs(Speed_player);
-							//ÖúÅÜ¼ÆÊ±
+							//åŠ©è·‘è®¡æ—¶
 							keyTime++;
 						}
 					}
@@ -260,32 +266,32 @@ public class GamePanel extends JPanel{
 				//up
 				if(keyCode==KeyEvent.VK_UP) {
 					/*
-					 * ¼ì²âÊÇ·ñÓĞÌİ×Ó/ÃÅ
-						¼ì²â¸ß¶ÈÊÇ·ñÔÚÒ»Â¥
-						ÏòÉÏÒÆ¶¯
+					 * æ£€æµ‹æ˜¯å¦æœ‰æ¢¯å­/é—¨
+						æ£€æµ‹é«˜åº¦æ˜¯å¦åœ¨ä¸€æ¥¼
+						å‘ä¸Šç§»åŠ¨
 					 */
-					if(getCode("ladder")==-1&&player.v0==0) {//Ìİ×Ó
+					if(getCode("ladder")==-1&&player.v0==0) {//æ¢¯å­
 						if(player.Y<=Player.oneFloor_Y&&player.Y>Player.twoFloor_Y) {
 							isOnLadder=true;
 							player.Y-=2;
 						}else if(player.Y==Player.twoFloor_Y) {
 							isOnLadder=false;
 						}
-					}else if(getCode("door")>0&&Speed==0&&player.v0==0){//ÃÅ
+					}else if(getCode("door")>0&&Speed==0&&player.v0==0){//é—¨
 						usingDoor=getUsingDoor();
-						/*Ìõ¼ş£ºÊ×ÏÈµ±Ç°µÄÎŞ
-						 * ´«ËÍ£º
-						 * 1¡¢ĞèÒªÖªµÀ¼ä¸ô¶àÉÙÃë
-						 * 2¡¢ÊµÏÖÈËÎïÒşÉí
-						 * 2.5¡¢²»¿ÉÒÔ¶¯
-						 * 3¡¢×ø±êÌáÉıµ½¶şÂ¥»òÕßÒ»Â¥
-						 * ×ø±êÒÆ¶¯²»ÄÜÊÇË²ÒÆ£¬»òÕß±³¾°»á½øĞĞ×ø±ê¼ì²â
+						/*æ¡ä»¶ï¼šé¦–å…ˆå½“å‰çš„æ— 
+						 * ä¼ é€ï¼š
+						 * 1ã€éœ€è¦çŸ¥é“é—´éš”å¤šå°‘ç§’
+						 * 2ã€å®ç°äººç‰©éšèº«
+						 * 2.5ã€ä¸å¯ä»¥åŠ¨
+						 * 3ã€åæ ‡æå‡åˆ°äºŒæ¥¼æˆ–è€…ä¸€æ¥¼
+						 * åæ ‡ç§»åŠ¨ä¸èƒ½æ˜¯ç¬ç§»ï¼Œæˆ–è€…èƒŒæ™¯ä¼šè¿›è¡Œåæ ‡æ£€æµ‹
 						 */
-						//¶¨Òå´ËÊ±²»»á±»×¥ ¼´ÊÇÎŞµĞ±äÁ¿
-						//ÒşÉí
+						//å®šä¹‰æ­¤æ—¶ä¸ä¼šè¢«æŠ“ å³æ˜¯æ— æ•Œå˜é‡
+						//éšèº«
 						isPlayerHide=true;
 						isTime=true;
-						//ÒÆ¶¯
+						//ç§»åŠ¨
 						if(getUsingDoor().X<getSameCodeDoor(getUsingDoor()).X) {
 							Speed=-Math.abs(Speed_player*2);
 						}else {
@@ -295,7 +301,7 @@ public class GamePanel extends JPanel{
 				}
 				//down
 				if(keyCode==KeyEvent.VK_DOWN) {
-					if(getCode("ladder")==-1&&player.v0==0) {//Ìİ×Ó
+					if(getCode("ladder")==-1&&player.v0==0) {//æ¢¯å­
 						if(player.Y>=Player.twoFloor_Y&&player.Y<Player.oneFloor_Y) {
 							isOnLadder=true;
 							player.Y+=2;		
@@ -308,25 +314,25 @@ public class GamePanel extends JPanel{
 				if(keyCode==KeyEvent.VK_SPACE) {
 					
 					/*
-					 * ¼ì²âÊÇ·ñÓĞ½»»¥ÎïÌåÔÚ·¶Î§ÄÚ
-					 * ¼ì²âÊÇ·ñ¿ÉÒÔ½øĞĞ½»»¥£¨»ñµÃÅçÆá£©
+					 * æ£€æµ‹æ˜¯å¦æœ‰äº¤äº’ç‰©ä½“åœ¨èŒƒå›´å†…
+					 * æ£€æµ‹æ˜¯å¦å¯ä»¥è¿›è¡Œäº¤äº’ï¼ˆè·å¾—å–·æ¼†ï¼‰
 					 */
-					if(getNearbyInteractiveBox()!=null&&isCanSearch){//¼ì²â¸½½üÊÇ·ñÓĞ½»»¥¶ÔÏó
-						//¶ÁÌõ
-						if(getNearbyInteractiveBox().Name=="winP"&&isBrushWin) {//×îÖÕÍ¿Ñ»¿É´¥·¢µÄÌõ¼ş						
+					if(getNearbyInteractiveBox()!=null&&isCanSearch){//æ£€æµ‹é™„è¿‘æ˜¯å¦æœ‰äº¤äº’å¯¹è±¡
+						//è¯»æ¡
+						if(getNearbyInteractiveBox().Name=="winP"&&isBrushWin) {//æœ€ç»ˆæ¶‚é¸¦å¯è§¦å‘çš„æ¡ä»¶						
 							isReadingBar=true;
 						}
-						if(getNearbyInteractiveBox().Name!="winP"&&getNearbyInteractiveBox().Name!="muban") {	//interactiveBoxÖĞÁ½¸öÌØÊâÇé¿öÎïÌåÅÅ³ı						
+						if(getNearbyInteractiveBox().Name!="winP"&&getNearbyInteractiveBox().Name!="muban") {	//interactiveBoxä¸­ä¸¤ä¸ªç‰¹æ®Šæƒ…å†µç‰©ä½“æ’é™¤						
 							isReadingBar=true;
 						}
-						//¸üĞÂ×î½üËÑË÷µÄ¶ÔÏó
+						//æ›´æ–°æœ€è¿‘æœç´¢çš„å¯¹è±¡
 						isUsingBox=getNearbyInteractiveBox();
 					}
 				}else {
-					clearBarLoading();//ÊµÏÖÒÆ¶¯Ê±ÖĞ¶Ï½ø¶ÈÌõ£¨¸ü¿ì£©
+					clearBarLoading();//å®ç°ç§»åŠ¨æ—¶ä¸­æ–­è¿›åº¦æ¡ï¼ˆæ›´å¿«ï¼‰
 				}
 			}
-			//-------------ËÉ¿ª¼üÅÌÊ±----------------
+			//-------------æ¾å¼€é”®ç›˜æ—¶----------------
 			@Override
 			public void keyReleased(KeyEvent e) {
 				// TODO Auto-generated method stub
@@ -341,13 +347,13 @@ public class GamePanel extends JPanel{
 		};
 		f.addKeyListener(ka);
 	}
-	 //----------------------------Çå¿Õ½ø¶ÈÌõ----------------
+	 //----------------------------æ¸…ç©ºè¿›åº¦æ¡----------------
 	 protected void clearBarLoading() {
-		 isReadingBar=false;	//²»ÏÔÊ¾½ø¶ÈÌõ
+		 isReadingBar=false;	//ä¸æ˜¾ç¤ºè¿›åº¦æ¡
 		 barNum=0;
 		 isCanSearch=true;
 	}
-	//------------------------------¶ÁÌõ--------------------
+	//------------------------------è¯»æ¡--------------------
 	protected void isReadingBar() {
 		barNum++;
 		if(barNum<=barTime1) {
@@ -359,23 +365,23 @@ public class GamePanel extends JPanel{
 			if(getPigmentNum<3) {
 				if(getNearbyInteractiveBox().isHasPigment) {
 					getNearbyInteractiveBox().isHasPigment=false;
-					System.out.println("×ø±ê´¦ÑÕÁÏÒÑ¾­»ØÊÕ"+"  "+getNearbyInteractiveBox().X+" "+getNearbyInteractiveBox().Y+"ÑÕÉ«Îª£º"+getNearbyInteractiveBox().pigmentIIndex);
+					System.out.println("åæ ‡å¤„é¢œæ–™å·²ç»å›æ”¶"+"  "+getNearbyInteractiveBox().X+" "+getNearbyInteractiveBox().Y+"é¢œè‰²ä¸ºï¼š"+getNearbyInteractiveBox().pigmentIIndex);
 					getPigmentNum++;
-					//¶¯»­
+					//åŠ¨ç”»
 //					getPigmentAnimation(getPigmentNum);
 					isPigmentMoveAnimation=true;
 					if(getPigmentNum==3) {
-						//´´½¨Ö¸Ê¾Î»ÖÃ
+						//åˆ›å»ºæŒ‡ç¤ºä½ç½®
 						/*
-						 * ´´½¨Ê¤Àûµã£¬ÒòÎª¿ÉÒÔ½»»¥£¬ËùÒÔÊÇ½»»¥ÀàĞÍ
-						 * ¼¤»îµã£¬¿Õ¸ñ¿ÉÒÔ½øĞĞ½»»¥
-						 * ÉèÖÃ¶ÁÌõÊ±¼äÎª2Ãë
-						 * ¶ÁÌõÍê±Ïºó»ñµÃÊ¤Àû£¬½áÊøËùÓĞ¶¯»­
+						 * åˆ›å»ºèƒœåˆ©ç‚¹ï¼Œå› ä¸ºå¯ä»¥äº¤äº’ï¼Œæ‰€ä»¥æ˜¯äº¤äº’ç±»å‹
+						 * æ¿€æ´»ç‚¹ï¼Œç©ºæ ¼å¯ä»¥è¿›è¡Œäº¤äº’
+						 * è®¾ç½®è¯»æ¡æ—¶é—´ä¸º2ç§’
+						 * è¯»æ¡å®Œæ¯•åè·å¾—èƒœåˆ©ï¼Œç»“æŸæ‰€æœ‰åŠ¨ç”»
 						 */
 						isBrushWin=true;
 					}
 				}else {
-					System.out.println("ËÑË÷½áÊø,Ò»ÎŞËù»ñ");
+					System.out.println("æœç´¢ç»“æŸ,ä¸€æ— æ‰€è·");
 				}
 				isReadingBar=false;
 				barNum=0;
@@ -384,14 +390,14 @@ public class GamePanel extends JPanel{
 					isBrushedWin=true;
 					isBrushWin=false;
 				}
-				System.out.println("ÄãÒÑ¾­×°²»ÏÂ¸ü¶àµÄÑÕÁÏÁË£¬Çë¾¡¿ìÊ¹ÓÃ£¡");
+				System.out.println("ä½ å·²ç»è£…ä¸ä¸‹æ›´å¤šçš„é¢œæ–™äº†ï¼Œè¯·å°½å¿«ä½¿ç”¨ï¼");
 			}
 		}
 	}
-	//-------------------------ÑÕÁÏ¶¯»­---------------------------
+	//-------------------------é¢œæ–™åŠ¨ç”»---------------------------
 	private void pigmentMoveAnimation() {
-		int num=getPigmentNum;//µÚ¼¸¸öÒÑ¾­»ñÈ¡ÑÕÁÏ
-		PigmentBox box=isUsingBox.pb;//»ñÈ¡ËÑË÷µÄÑÕÁÏ¶ÔÏó
+		int num=getPigmentNum;//ç¬¬å‡ ä¸ªå·²ç»è·å–é¢œæ–™
+		PigmentBox box=isUsingBox.pb;//è·å–æœç´¢çš„é¢œæ–™å¯¹è±¡
 		
 		box.isSearched=true;
 		if(box.x<(num-2)*20+250-10||box.x>(num-2)*20+250+2) {
@@ -403,7 +409,7 @@ public class GamePanel extends JPanel{
 			isPigmentMoveAnimation=false;
 		}
 	}
-	//------------------ÅĞ¶¨ÊÇ·ñÔÚ½»»¥·¶Î§£¨½»»¥ÎïÌå£©---------
+	//------------------åˆ¤å®šæ˜¯å¦åœ¨äº¤äº’èŒƒå›´ï¼ˆäº¤äº’ç‰©ä½“ï¼‰---------
 	 protected InteractiveBox getNearbyInteractiveBox() {
 		 for(int i=0;i<itabox.size();i++) {
 			 InteractiveBox l=itabox.get(i);
@@ -413,8 +419,8 @@ public class GamePanel extends JPanel{
 		 }
 		 return null;
 	}
-	 //------------------»ñÈ¡¶ÔÓ¦µÄÃÅ---------------------
-	  //»ñÈ¡µ±Ç°µÄÃÅ
+	 //------------------è·å–å¯¹åº”çš„é—¨---------------------
+	  //è·å–å½“å‰çš„é—¨
 	 private Building getUsingDoor() {
 		 for(int i=0;i<lds.size();i++) {
 			 Building l=lds.get(i);
@@ -424,7 +430,7 @@ public class GamePanel extends JPanel{
 		 }
 		 return null;
 	 }
-	 //»ñÈ¡¶ÔÓ¦µÄÃÅ
+	 //è·å–å¯¹åº”çš„é—¨
 	 private Building getSameCodeDoor(Building b) {
 		 for(int i=0;i<lds.size();i++) {
 			 Building l=lds.get(i);
@@ -434,15 +440,15 @@ public class GamePanel extends JPanel{
 		 }
 		 return null;
 	 }
-	//------------------ÅĞ¶¨ÊÇ·ñÔÚ½»»¥·¶Î§£¨Ìİ×ÓºÍÃÅ£©µÄcodeÖµ---------
+	//------------------åˆ¤å®šæ˜¯å¦åœ¨äº¤äº’èŒƒå›´ï¼ˆæ¢¯å­å’Œé—¨ï¼‰çš„codeå€¼---------
 	 /*
-	  * Çø·ÖÌİ×ÓÓëÃÅ
-	  * Ìİ×ÓµÄcodeÖµÎª-1£¬¶øÃÅµÄcode´óÓÚ-1£¬0Öµ×÷ÎªÎ´ÕÒµ½
+	  * åŒºåˆ†æ¢¯å­ä¸é—¨
+	  * æ¢¯å­çš„codeå€¼ä¸º-1ï¼Œè€Œé—¨çš„codeå¤§äº-1ï¼Œ0å€¼ä½œä¸ºæœªæ‰¾åˆ°
 	  */
 	 protected int getCode(String s) {
 		 for(int i=0;i<lds.size();i++) {
 			 Building l=lds.get(i);
-			 if(s=="door") {//Ìİ×ÓºÍÃÅµÄÅĞ¶¨·¶Î§ÓĞÇø±ğ£¬ÕâÀïÍµÀÁÁËÒ»ÏÂ
+			 if(s=="door") {//æ¢¯å­å’Œé—¨çš„åˆ¤å®šèŒƒå›´æœ‰åŒºåˆ«ï¼Œè¿™é‡Œå·æ‡’äº†ä¸€ä¸‹
 				 if(player.X+player.W/2>l.X&&player.X<l.X+l.W&&player.Y+player.H/2>=l.Y&&player.Y+player.H/2<=l.Y+l.H) {
 					 return l.code;
 				 }
@@ -454,18 +460,18 @@ public class GamePanel extends JPanel{
 		 }
 		 return 0;
 	}
-	//----------------------------------ÅÜ²½»º³å--------------------------
+	//----------------------------------è·‘æ­¥ç¼“å†²--------------------------
 	 protected void runDelay(int t) {
 //		 System.out.println(t);
 		if(t>=35) {
-			//¼ÓÔØÍ¼Æ¬
-			System.out.println("Äã·ÅÁË¸öÆ¨£¡");
-			//ÈËÎï»º³å¶¯×÷
+			//åŠ è½½å›¾ç‰‡
+			System.out.println("ä½ æ”¾äº†ä¸ªå±ï¼");
+			//äººç‰©ç¼“å†²åŠ¨ä½œ
 			player.v0=20;
 		}
 	}
 	 //-----------------------------------start----------------------------
-	 //new Thread(){public void run(){Ïß³ÌËù×öµÄÊÂÇé}}.start();
+	 //new Thread(){public void run(){çº¿ç¨‹æ‰€åšçš„äº‹æƒ…}}.start();
 	public void startGame() {
 		new Thread() {public void run() {
 			while(true) {
@@ -475,8 +481,8 @@ public class GamePanel extends JPanel{
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-				//==========ÓÎÏ·µÄ½ø³Ì================
-				//µĞÈËµÄ½ø³Ì 
+				//==========æ¸¸æˆçš„è¿›ç¨‹================
+				//æ•Œäººçš„è¿›ç¨‹ 
 				try{
 					GirdPosition p=nearestWay.get(nearestWay.size()-1);
 					empty.X=p.getX();
@@ -486,14 +492,15 @@ public class GamePanel extends JPanel{
 				}
 				catch (Exception e) {
 					// TODO: handle exception
-					System.out.println("¡£¡£¡£");
+					System.out.println("ã€‚ã€‚ã€‚");
 				}
 				//////
 				if(empty.collisionP(player,isCanUsingCollisionBox)) {
 					System.out.println("E n d !");
+					isGameOver=true;
+					repaint();
 					break;
 				}
-				//Íæ¼ÒµÄ»º³åºÍÒÆ¶¯
 				player.delayMove();
 				if(Speed!=0&&player.v0==0) {
 					backMove(player.X);
@@ -501,32 +508,32 @@ public class GamePanel extends JPanel{
 				if(player.v0!=0) {
 					backMove(Speed);
 				}
-				//½ø¶ÈÌõ
-				bar.position(player);//½ø¶ÈÌõÊ¼ÖÕµÈÍ¬½ÇÉ«µÄ×ø±ê
+				//è¿›åº¦æ¡
+				bar.position(player);//è¿›åº¦æ¡å§‹ç»ˆç­‰åŒè§’è‰²çš„åæ ‡
 				if(getNearbyInteractiveBox()==null) {
 					isReadingBar=false;
 				}
 				if(isReadingBar)
 					isReadingBar();
 				/*
-				 * getÑÕÁÏµÄ¶¯»­
-				 * 1¡¢½»»¥¶ÔÏóInteractiveBoxÌí¼ÓÊôĞÔindex
-				 * ²¢ÇÒÒ²´´½¨PigmentBox¶ÔÏóÔÚInteractiveBoxÖĞ
-				 * ²¢ÔÚ³õÊ¼»¯ÖĞµÄËæ»úÌí¼ÓÑÕÁÏÖĞ£¬Ëæ»úÌí¼Ó´úÂë£¨´úÂë123,0ÎªÎŞ£©
-				 * ÔÚ¶ÁÌõ½áÊøÖĞÌí¼ÓÅĞ¶¨±äÁ¿isPigmentAnimation=true;
-				 * Ïß³ÌÖĞÅĞ¶¨Èç¹ûisPigmentAnimation=true¾Í´¥·¢·½·¨pigmentAnimation
-				 * ·½·¨ÖĞÊ×ÏÈĞèÒªÖªµÀµ±Ç°ÊÇ»ñµÃµÄµÚ¼¸¸öÑÕÁÏ£¨¸ù¾İÕâ¸öÈ·¶¨×îÖÕÎ»ÖÃ£©
-				 * ĞèÒªÖªµÀËÑË÷µÄµ±Ç°ÎïÌå£¬·½±ãÈ·¶¨³öÏÖµÄÎ»ÖÃ
-				 * ×îºó¸ù¾İ³õÊ¼Î»ÖÃÒÔ¼°×îÖÕÎ»ÖÃ½øĞĞÆ½ÒÆ¶¯»­
-				 * µÖ´ï×îÖÕÎ»ÖÃºóisPigmentAnimation=false;
+				 * geté¢œæ–™çš„åŠ¨ç”»
+				 * 1ã€äº¤äº’å¯¹è±¡InteractiveBoxæ·»åŠ å±æ€§index
+				 * å¹¶ä¸”ä¹Ÿåˆ›å»ºPigmentBoxå¯¹è±¡åœ¨InteractiveBoxä¸­
+				 * å¹¶åœ¨åˆå§‹åŒ–ä¸­çš„éšæœºæ·»åŠ é¢œæ–™ä¸­ï¼Œéšæœºæ·»åŠ ä»£ç ï¼ˆä»£ç 123,0ä¸ºæ— ï¼‰
+				 * åœ¨è¯»æ¡ç»“æŸä¸­æ·»åŠ åˆ¤å®šå˜é‡isPigmentAnimation=true;
+				 * çº¿ç¨‹ä¸­åˆ¤å®šå¦‚æœisPigmentAnimation=trueå°±è§¦å‘æ–¹æ³•pigmentAnimation
+				 * æ–¹æ³•ä¸­é¦–å…ˆéœ€è¦çŸ¥é“å½“å‰æ˜¯è·å¾—çš„ç¬¬å‡ ä¸ªé¢œæ–™ï¼ˆæ ¹æ®è¿™ä¸ªç¡®å®šæœ€ç»ˆä½ç½®ï¼‰
+				 * éœ€è¦çŸ¥é“æœç´¢çš„å½“å‰ç‰©ä½“ï¼Œæ–¹ä¾¿ç¡®å®šå‡ºç°çš„ä½ç½®
+				 * æœ€åæ ¹æ®åˆå§‹ä½ç½®ä»¥åŠæœ€ç»ˆä½ç½®è¿›è¡Œå¹³ç§»åŠ¨ç”»
+				 * æŠµè¾¾æœ€ç»ˆä½ç½®åisPigmentAnimation=false;
 				 */
 				if(isPigmentMoveAnimation)
 					pigmentMoveAnimation();
-				//´«ËÍ¶¯»­
+				//ä¼ é€åŠ¨ç”»
 				if(isTime) {
 					doorIfArrive();
 				}
-				//¼ıÍ·¶¯»­ÓÀÔ¶ÔÚ¶¯
+				//ç®­å¤´åŠ¨ç”»æ°¸è¿œåœ¨åŠ¨
 				jt.HVMove();
 //				nearestWay=afw.getWay(player, empty);
 				repaint();
@@ -534,44 +541,13 @@ public class GamePanel extends JPanel{
 			}
 		}}.start();
 	 }
-	public void startEmptyMove() {
-		new Thread() {public void run() {
-			//!empty.collisionP(player,isCanUsingCollisionBox)
-			while(true){
-				//					System.out.println(nearestWay.size());
-//				if(!(nearestWay.size()==0)) {
-////						emptyAutoMove(nearestWay);
-//					GirdPosition p=nearestWay.get(nearestWay.size()-1);
-//					empty.X=p.getX();
-//					empty.Y=p.getY()-empty.H;
-//					nearestWay=afw.getWay(player, empty);
-//					try {		
-//						nearestWay.remove(nearestWay.size()-1);
-//					}
-//					catch (Exception e) {
-//						nearestWay=afw.getWay(player, empty);
-//					}
-//					try {
-//						Thread.sleep(100);
-//					} catch (InterruptedException e) {
-//						// TODO Auto-generated catch block
-//						e.printStackTrace();
-//					}
-////						nearestWay=afw.getWay(player, empty);
-//				}else {
-////						System.out.println("Îª0");
-//				}
-				
-			}
-		}}.start();
-	}
 	protected void emptyAutoMove(List<GirdPosition> list) throws InterruptedException {
-		//×Ô¶¯Ñ°Â·A*
+		//è‡ªåŠ¨å¯»è·¯A*
 		/*
-		 * BuG2:Ó¦¸ÃÊÇbackMoveµ¼ÖÂµÄnearestWayÂ·ÏßºóÍË
+		 * BuG2:åº”è¯¥æ˜¯backMoveå¯¼è‡´çš„nearestWayè·¯çº¿åé€€
 		 */
 //		GirdPosition p=list.get(list.size()-2);
-//		for(int i=list.size()-2;i>0;i--) {//¼õ2ÊÇÅÅ³ıĞòÁĞ´Ó0¿ªÊ¼µÄÔ­ÒòºÍÖÕµã
+//		for(int i=list.size()-2;i>0;i--) {//å‡2æ˜¯æ’é™¤åºåˆ—ä»0å¼€å§‹çš„åŸå› å’Œç»ˆç‚¹
 //			GirdPosition p=list.get(i);
 //			emptyTimeNum++;
 			GirdPosition p=list.get(list.size()-1);
@@ -601,13 +577,13 @@ public class GamePanel extends JPanel{
 //				while(empty.X >= p.getX()){
 //					empty.X-= 1;
 //					repaint();
-////				System.out.println("Æô¶¯3");
+////				System.out.println("å¯åŠ¨3");
 //					Thread.sleep(20);
 //				}
 //				while(empty.X < p.getX()){
 //					empty.X+= 1;
 //					repaint();
-////				System.out.println("Æô¶¯4");
+////				System.out.println("å¯åŠ¨4");
 //					Thread.sleep(20);
 //				}
 //			}else
@@ -615,13 +591,13 @@ public class GamePanel extends JPanel{
 //				while(empty.Y +empty.H> p.getY()){
 //					empty.Y-=1;
 //					repaint();
-////				System.out.println("Æô¶¯1");
+////				System.out.println("å¯åŠ¨1");
 //					Thread.sleep(20);
 //				}
 //				while(empty.Y +empty.H< p.getY()){
 //					empty.Y+=1;
 //					repaint();
-////				System.out.println("Æô¶¯2");
+////				System.out.println("å¯åŠ¨2");
 //					Thread.sleep(20);
 //				}
 ////			}
@@ -629,9 +605,9 @@ public class GamePanel extends JPanel{
 //			i--;
 //		}
 	}
-	//´«ËÍ¼ÆÊ± ÃÅÊÇ·ñµ½Î»µÄÅĞ¶Ï
+	//ä¼ é€è®¡æ—¶ é—¨æ˜¯å¦åˆ°ä½çš„åˆ¤æ–­
 	protected void doorIfArrive() {
-		if(player.X>=getSameCodeDoor(usingDoor).X&&Speed<0||player.X<=getSameCodeDoor(usingDoor).X&&Speed>0) {//ºóµÖ´ï
+		if(player.X>=getSameCodeDoor(usingDoor).X&&Speed<0||player.X<=getSameCodeDoor(usingDoor).X&&Speed>0) {//åæŠµè¾¾
 //			System.out.println("arrive");
 			isPlayerHide=false;
 			isCanUsingCollisionBox=true;
@@ -639,14 +615,14 @@ public class GamePanel extends JPanel{
 			Speed=0;
 			isOnLadder=false;
 			isTime=false;
-			if(getSameCodeDoor(usingDoor).Y!=Player.oneFloor_Y+player.H-door1.H-8) {//¶ÔÓ¦ÃÅ²»ÔÚÒ»Â¥
+			if(getSameCodeDoor(usingDoor).Y!=Player.oneFloor_Y+player.H-door1.H-8) {//å¯¹åº”é—¨ä¸åœ¨ä¸€æ¥¼
 //				player.X=getSameCodeDoor(usingDoor).X;
 				player.Y=Player.twoFloor_Y;
 			}else {
 //				player.X=getSameCodeDoor(usingDoor).X;
 				player.Y=Player.oneFloor_Y;
 			}
-		}else {//Î´µÖ´ïÊ±
+		}else {//æœªæŠµè¾¾æ—¶
 //			System.out.println("NotArrive");
 			player.v0=20;
 			isCanUsingCollisionBox=false;
@@ -654,13 +630,13 @@ public class GamePanel extends JPanel{
 			isPlayerHide=true;
 		}
 	}
-	//-------------------------------------¾µÍ·ÒÆ¶¯-------------------------------------
+	//-------------------------------------é•œå¤´ç§»åŠ¨-------------------------------------
 	 private void backMove(int x) {
 		 ///////////////////////////////////////////
 		 player.delayMove();
 		 //////////////////////
 		 direSpeed=Speed;
-		 if(isCanUsingCollisionBox) {//·şÎñÓÚ´«ËÍÀ­¾µ
+		 if(isCanUsingCollisionBox) {//æœåŠ¡äºä¼ é€æ‹‰é•œ
 			 for(int i=0;i<clsboxes.size();i++) {
 				 CollisionBox cb=clsboxes.get(i);
 				 if(cb.isCollision(player)) {
@@ -669,7 +645,7 @@ public class GamePanel extends JPanel{
 					 }else if(Speed>0) {
 						 player.X=cb.x+cb.w;
 					 }
-					 System.out.println("·¢ÉúÅö×²"+(player.X+player.W)+" "+cb.x);
+					 System.out.println("å‘ç”Ÿç¢°æ’"+(player.X+player.W)+" "+cb.x);
 					 Speed=0;
 					 direSpeed=Speed;
 				 }
@@ -677,19 +653,19 @@ public class GamePanel extends JPanel{
 		 }
 //		 player.X-=Speed;
 		 if(Speed<0) {//Right
-			 if(player.X<=GameFrame.fw/3) {//µ±ÈËÎï¾àÀë100²»×ãÊ±ÈËÎï¿ÉÒÆ¶¯£¬ÊÓÎª±³¾°²»¶¯
+			 if(player.X<=GameFrame.fw/3) {//å½“äººç‰©è·ç¦»100ä¸è¶³æ—¶äººç‰©å¯ç§»åŠ¨ï¼Œè§†ä¸ºèƒŒæ™¯ä¸åŠ¨
 				 player.X-=Speed;
 				 direSpeed=0;
 				 player.X=(int) (player.X+player.s);
-			 }else {//ÈËÎïµ½´ïÖ¸¶¨Î»ÖÃºóÈËÎï²»¶¯£¬±³¾°¿ªÊ¼ÒÆ¶¯£»
+			 }else {//äººç‰©åˆ°è¾¾æŒ‡å®šä½ç½®åäººç‰©ä¸åŠ¨ï¼ŒèƒŒæ™¯å¼€å§‹ç§»åŠ¨ï¼›
 //				 player.X+=Speed;
 				 direSpeed=Speed;
 			 }
-			 if(road.X+road.W<GameFrame.fw) {//ÏŞÖÆÇøÓò£ºÓÒ±ß±ß½çÊ±£¬±³¾°²»¶¯£¬ÈË¶¯
+			 if(road.X+road.W<GameFrame.fw) {//é™åˆ¶åŒºåŸŸï¼šå³è¾¹è¾¹ç•Œæ—¶ï¼ŒèƒŒæ™¯ä¸åŠ¨ï¼ŒäººåŠ¨
 				 direSpeed=0;
 				 player.X-=Speed;
 				 player.X=(int) (player.X+player.s);
-				 if(CollisionBox.collisionHandling(player)) {//ÓÒ±ß½ç£ºÈËÎïÒÆ¶¯ÏŞÖÆ·¶Î§
+				 if(CollisionBox.collisionHandling(player)) {//å³è¾¹ç•Œï¼šäººç‰©ç§»åŠ¨é™åˆ¶èŒƒå›´
 					 player.X=GameFrame.fw-player.W;
 				 }
 			 }
@@ -697,20 +673,20 @@ public class GamePanel extends JPanel{
 				 direSpeed+=-Speed;
 			 }
 		 }else if(Speed>0) {//Left
-			 if(player.X>GameFrame.fw/3) {//ÈËÎï¾àÀë²»×ã100Ê±£¬ÈË¶¯±³¾°²»¶¯
+			 if(player.X>GameFrame.fw/3) {//äººç‰©è·ç¦»ä¸è¶³100æ—¶ï¼ŒäººåŠ¨èƒŒæ™¯ä¸åŠ¨
 				 direSpeed=0;
 				 player.X-=Speed;
 				 player.X=(int) (player.X+player.s);
-			 }else {//ÈËÎïµ½´ïÖ¸¶¨Î»ÖÃºóÈËÎï²»¶¯£¬±³¾°¿ªÊ¼ÒÆ¶¯£»
+			 }else {//äººç‰©åˆ°è¾¾æŒ‡å®šä½ç½®åäººç‰©ä¸åŠ¨ï¼ŒèƒŒæ™¯å¼€å§‹ç§»åŠ¨ï¼›
 				 direSpeed=Speed;
-//				 System.out.println("ÈË²»¶¯£¡");
+//				 System.out.println("äººä¸åŠ¨ï¼");
 //				 player.X+=Speed
 			 }
-			 if(road.X==0) {//×ó±ß½çÊ±£ºÈË¶¯±³¾°²»¶¯
+			 if(road.X==0) {//å·¦è¾¹ç•Œæ—¶ï¼šäººåŠ¨èƒŒæ™¯ä¸åŠ¨
 				 player.X-=Speed;
 				 direSpeed=0;
 				 player.X=(int) (player.X+player.s);
-				 if(CollisionBox.collisionHandling(player)) {//×ó±ß½ç£ºÈËÎïÒÆ¶¯ÏŞÖÆ·¶Î§
+				 if(CollisionBox.collisionHandling(player)) {//å·¦è¾¹ç•Œï¼šäººç‰©ç§»åŠ¨é™åˆ¶èŒƒå›´
 					 player.X=0;
 				 }
 			 }
@@ -718,22 +694,22 @@ public class GamePanel extends JPanel{
 //				 direSpeed+=-Speed;
 //			 }
 		 }
-		 //±³¾°£ºÎ§À¸¡¢ÂíÂ·¡¢·¿×Ó¡¢Ìİ×Ó
+		 //èƒŒæ™¯ï¼šå›´æ ã€é©¬è·¯ã€æˆ¿å­ã€æ¢¯å­
 		 for(int i=0;i<bgs.size();i++) {
 				Building bd=bgs.get(i);
 				bd.move();
 		}
-		 //Åö×²Ìå
+		 //ç¢°æ’ä½“
 		for(int i=0;i<clsboxes.size();i++) {
 			CollisionBox cs=clsboxes.get(i);
 			cs.move();
 		}
-		//½»»¥£ºÍ²£¬»¨Åè
+		//äº¤äº’ï¼šç­’ï¼ŒèŠ±ç›†
 		for(int i=0;i<itabox.size();i++) {
 			InteractiveBox st=itabox.get(i);
 			st.move();
 		}
-		//µĞÈË ×î¼ÑÂ·¾¶ÊÇÊµÊ±¼ÆËã³öÀ´µÄ,²»ĞèÒª¸ù¾İ±³¾°ÒÆ¶¯
+		//æ•Œäºº æœ€ä½³è·¯å¾„æ˜¯å®æ—¶è®¡ç®—å‡ºæ¥çš„,ä¸éœ€è¦æ ¹æ®èƒŒæ™¯ç§»åŠ¨
 //		nearestWay=afw.getWay(player, empty);
 //		empty.move();
 		for(GirdPosition p:Gird.allP) {
@@ -757,12 +733,33 @@ public class GamePanel extends JPanel{
 		repaint();
 	}
 
+
+	/** ç”¨åŸºæœ¬å›¾å½¢ç”»ä¸€ä¸ª 40Ã—60 çš„å°äººï¼šå½±å­ã€è…¿ã€èº«ä½“ã€æ‰‹è‡‚ã€å¤´ã€å¸½å­ */
+	private void drawPlayer(Graphics g) {
+		int x = player.X, y = player.Y, w = player.W, h = player.H;
+		g.setColor(new Color(0, 0, 0, 60));
+		g.fillOval(x + 4, y + h - 7, w - 8, 8);
+		g.setColor(new Color(45, 52, 74));
+		g.fillRect(x + 10, y + 42, 8, 15);
+		g.fillRect(x + 22, y + 42, 8, 15);
+		g.setColor(new Color(232, 138, 58));
+		g.fillRoundRect(x + 8, y + 24, 24, 21, 8, 8);
+		g.fillRoundRect(x + 2, y + 27, 8, 15, 6, 6);
+		g.fillRoundRect(x + 30, y + 27, 8, 15, 6, 6);
+		g.setColor(new Color(245, 205, 168));
+		g.fillOval(x + 11, y + 6, 18, 18);
+		g.setColor(new Color(58, 44, 40));
+		g.fillArc(x + 9, y + 1, 22, 18, 0, 180);
+		g.setColor(new Color(30, 30, 30));
+		g.fillRect(isRight ? x + 22 : x + 15, y + 13, 3, 3);
+	}
+
 	@Override
 	protected void paintComponent(Graphics g) {
 		 g.drawImage(bg, 0, 0, null);
 		 for(int i=0;i<bgs.size();i++) {
 			 Building box=bgs.get(i);
-			 if(box.Name=="jiantou") {//Ö¸Ê¾¼ıÍ·³öÏÖ
+			 if(box.Name=="jiantou") {//æŒ‡ç¤ºç®­å¤´å‡ºç°
 				 if(isBrushWin) {
 					 g.drawImage(box.img, box.X, box.Y,box.W,box.H, null);
 				 }
@@ -770,13 +767,13 @@ public class GamePanel extends JPanel{
 				 g.drawImage(box.img, box.X, box.Y,box.W,box.H, null);
 			 }
 		 }
-		 //½»»¥ÎïÌå
+		 //äº¤äº’ç‰©ä½“
 		 for(int i=0;i<itabox.size();i++) {
 			 InteractiveBox box=itabox.get(i);
-			 if(box.Name=="winP") {			//Ê¤Àû	
+			 if(box.Name=="winP") {			//èƒœåˆ©	
 				 if(isBrushedWin) {
 					 g.drawImage(box.img, box.X, box.Y,box.W,box.H, null);
-					 g.setColor(Color.red);//Ê¤ÀûUI
+					 g.setColor(Color.red);//èƒœåˆ©UI
 					 g.setFont(new Font("swfit_slm_fw", Font.PLAIN,30));
 					 g.drawString("W i n !", 100,50 );				 
 					 g.setColor(Color.BLACK);
@@ -785,9 +782,9 @@ public class GamePanel extends JPanel{
 				 g.drawImage(box.img, box.X, box.Y,box.W,box.H, null);
 			}
 		 }
-		 //player
+		 //playerï¼ˆåŸç‰ˆè¿™é‡Œæ˜¯ä¸€ä¸ªé»‘è‰²çŸ©å½¢å ä½ï¼Œæ”¹æˆç®€å•æ‰‹ç»˜å°äººï¼Œä¾¿äºè¾¨è®¤ï¼‰
 		 if(!isPlayerHide)
-			 g.fillRect(player.X,player.Y,player.W,player.H);
+			 drawPlayer(g);
 		 g.setColor(new Color(95,205,228));
 		 if(isReadingBar)
 			 g.fillRoundRect(bar.x, bar.y, bar.w, bar.h, 1, 2);
@@ -816,6 +813,13 @@ public class GamePanel extends JPanel{
 				 g.fillRect(box.x,box.y, box.w, box.h);
 				 g.setColor(Color.black);
 			 }
+		 }
+		 if(isGameOver) {
+			 g.setColor(new Color(0,0,0,150));
+			 g.fillRect(0,0,getWidth(),getHeight());
+			 g.setColor(Color.WHITE);
+			 g.setFont(new Font("Arial",Font.BOLD,34));
+			 g.drawString("GAME OVER",18,getHeight()/2);
 		 }
 		 //a*
 //		 for(GirdPosition gp:nearestWay) {

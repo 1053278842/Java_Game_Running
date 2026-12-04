@@ -11,7 +11,7 @@ public class InteractiveBox {
 	int pigmentIIndex=0;
 	BufferedImage img;
 	String Name="";
-	//°üº¬ÑÕÁÏ¶ÔÏó
+	//åŒ…å«é¢œæ–™å¯¹è±¡
 	PigmentBox pb;
 	InteractiveBox(){
 		pb=new PigmentBox(1);
@@ -46,7 +46,7 @@ public class InteractiveBox {
 		if(!pb.isSearched)
 			pb.x=X;
 	}
-	public void addPigment(int index, InteractiveBox pf){//×ÔÉíĞÍºÅÒÔ¼°¸¸¶ÔÏóÊÇË­
+	public void addPigment(int index, InteractiveBox pf){//è‡ªèº«å‹å·ä»¥åŠçˆ¶å¯¹è±¡æ˜¯è°
 //		PigmentBox pb;
 		pb=new PigmentBox(index);
 		pb.x=pf.X;

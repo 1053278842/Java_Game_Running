@@ -3,12 +3,12 @@ package Game;
 import java.awt.image.BufferedImage;
 import Game.ToolImg;
 /*
- * ½ÇÉ«µÄĞÔÖÊ£º
- * 1¡¢»º³åË¥¼õµÄ¹«Ê¾
- * EmptyµÄÌØĞÔ£º
- * ×Ô¶¯Ñ°Â·
- * ËÙ¶È±ÈÍæ¼ÒÂı
- * Åö×²ºó´¥·¢ÓÎÏ·½áÊø
+ * è§’è‰²çš„æ€§è´¨ï¼š
+ * 1ã€ç¼“å†²è¡°å‡çš„å…¬ç¤º
+ * Emptyçš„ç‰¹æ€§ï¼š
+ * è‡ªåŠ¨å¯»è·¯
+ * é€Ÿåº¦æ¯”ç©å®¶æ…¢
+ * ç¢°æ’åè§¦å‘æ¸¸æˆç»“æŸ
  */
 public class Empty {
 	public static int oneFloor_Y=180,twoFloor_Y=72;
@@ -16,12 +16,12 @@ public class Empty {
 	int W,H;
 	int minusCollisonDistance=15;
 	BufferedImage img;
-	//emptyµÄ¶¯×÷ÊôĞÔ
+	//emptyçš„åŠ¨ä½œå±æ€§
 	float speed_Multipe=1.5f;
 	int vector_x=0;
 	int vector_y=0;
 	public Empty() {
-		img=ToolImg.getImg("/img/Empty.png");
+		img=ToolImg.getImg("/Img/Empty.png");
 		W=40;
 		H=60;
 //		X=GameFrame.fw-W;
@@ -29,20 +29,20 @@ public class Empty {
 	}
 //	public void AutoMove(Player p, List<Building> halfInteractives) {
 //		/*
-//		 * 1¡¢±È½ÏÍæ¼ÒµÄ×óÓÒÎ»ÖÃ´Ó¶øÈ·¶¨ĞĞ×ß·½Ïò
-//		 * 2¡¢²é¿´Íæ¼ÒµÄ¸ßµÍÎ»ÖÃ
-//		 * 3¡¢Ñ°ÕÒ×î½üµÄ°ë½»»¥ÎïÌå
-//		 * 4¡¢¸øemptyÉèÖÃ½»»¥¹¦ÄÜ
+//		 * 1ã€æ¯”è¾ƒç©å®¶çš„å·¦å³ä½ç½®ä»è€Œç¡®å®šè¡Œèµ°æ–¹å‘
+//		 * 2ã€æŸ¥çœ‹ç©å®¶çš„é«˜ä½ä½ç½®
+//		 * 3ã€å¯»æ‰¾æœ€è¿‘çš„åŠäº¤äº’ç‰©ä½“
+//		 * 4ã€ç»™emptyè®¾ç½®äº¤äº’åŠŸèƒ½
 //		 */
 //		if(X>p.X+10) {
 //			vector_x=-Math.abs((int) (GamePanel.Speed_player/speed_Multipe));
 //		}else if(X<p.X-10) {
 //			vector_x=Math.abs((int) (GamePanel.Speed_player/speed_Multipe));
 //		}
-//		//Íæ¼ÒÉÏ¶şÂ¥µÄÇé¿öÏÂ
+//		//ç©å®¶ä¸ŠäºŒæ¥¼çš„æƒ…å†µä¸‹
 //		Building box = null;
 //		if(p.Y<Y) {
-//			//±éÀúÒ»Â¥µÄ°ë½»»¥¶ÔÏó
+//			//éå†ä¸€æ¥¼çš„åŠäº¤äº’å¯¹è±¡
 //			box=getNearestBox(1,halfInteractives);
 //		}else if(p.Y>Y){
 //			box=getNearestBox(2,halfInteractives);
@@ -53,7 +53,7 @@ public class Empty {
 //			}else if(X-box.X<0){
 //				vector_x=Math.abs((int) (GamePanel.Speed_player/speed_Multipe));
 //			}
-//			//µ½´ïÇé¿öÏÂ
+//			//åˆ°è¾¾æƒ…å†µä¸‹
 //			if(Math.abs(X-box.X)<minusCollisonDistance) {
 //				if(box.name=="ladder") {
 //					if(Y!=Player.twoFloor_Y+p.H-H&&Y!=Player.oneFloor_Y+p.H-H)
@@ -74,10 +74,10 @@ public class Empty {
 //		for(int i=0;i<list.size();i++) {
 //			Building box=list.get(i);
 //			if(box.name=="ladder") {
-//				//Ñ°ÕÒ×î½üµÄÌİ×Ó
+//				//å¯»æ‰¾æœ€è¿‘çš„æ¢¯å­
 //				dts.add(box);
 //			}else if(box.name=="door") {
-//				//×î½üµÄµçÌİ
+//				//æœ€è¿‘çš„ç”µæ¢¯
 //				if(h==1) {		
 //					if(box.Y>Player.twoFloor_Y)
 //						dts.add(box);

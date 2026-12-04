@@ -8,10 +8,10 @@ public class Building {
 	int X,Y;
 	BufferedImage img;
 	String name="";
-	float Speed=1f;	//Î§À¸ÓÃµÄËÙ¶È±äÁ¿
-	int code=-1;//´«ËÍÃÅÊ¹ÓÃµÄ±äÁ¿£¬Çø·Ö¸ÃÃÅÍ¨ÏòÄÄÒ»¸öÃÅ
+	float Speed=1f;	//å›´æ ç”¨çš„é€Ÿåº¦å˜é‡
+	int code=-1;//ä¼ é€é—¨ä½¿ç”¨çš„å˜é‡ï¼ŒåŒºåˆ†è¯¥é—¨é€šå‘å“ªä¸€ä¸ªé—¨
 	String Name="";
-	//¼ıÍ·ÓÃ±äÁ¿
+	//ç®­å¤´ç”¨å˜é‡
 	int count=0;
 	int jtSpeed=0;
 	public Building(String s) {
@@ -64,7 +64,7 @@ public class Building {
 	}
 	public void HVMove() {
 		if(Name=="jiantou") {
-			//ÉÏ
+			//ä¸Š
 			Y+=jtSpeed;
 			count++;
 			if(count<=W/2) {

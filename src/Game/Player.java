@@ -2,12 +2,12 @@ package Game;
 
 import java.awt.image.BufferedImage;
 /*
- * ½ÇÉ«µÄĞÔÖÊ£º
- * 1¡¢»º³åË¥¼õµÄ¹«Ê¾
- * EmptyµÄÌØĞÔ£º
- * ×Ô¶¯Ñ°Â·
- * ËÙ¶È±ÈÍæ¼ÒÂı
- * Åö×²ºó´¥·¢ÓÎÏ·½áÊø
+ * è§’è‰²çš„æ€§è´¨ï¼š
+ * 1ã€ç¼“å†²è¡°å‡çš„å…¬ç¤º
+ * Emptyçš„ç‰¹æ€§ï¼š
+ * è‡ªåŠ¨å¯»è·¯
+ * é€Ÿåº¦æ¯”ç©å®¶æ…¢
+ * ç¢°æ’åè§¦å‘æ¸¸æˆç»“æŸ
  */
 public class Player {
 	public static int oneFloor_Y=180,twoFloor_Y=70;
@@ -15,7 +15,7 @@ public class Player {
 	public static int twoFloorGame;
 	int Y,X;
 	int W,H;
-	//»º³å
+	//ç¼“å†²
 	int s;
 	float t,v0,e;
 	BufferedImage img;
